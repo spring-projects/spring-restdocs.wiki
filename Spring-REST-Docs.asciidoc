@@ -1,7 +1,0 @@
-Document RESTful services by combining hand-written documentation with auto-generated snippets produced with Spring MVC Test or REST Assured.
-
-== Release notes
-
-See the following release notes for upgrade instructions and new and noteworthy features:
-
-- link:Release-Notes-1.1[v1.1]
