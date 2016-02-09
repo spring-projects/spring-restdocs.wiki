@@ -14,4 +14,4 @@ Request and response headers can now be removed from documentation snippets base
 
 == Upgrading
 
-No special steps are required to upgrade to from Spring REST Docs 1.0 to 1.1.
+No special steps are required to upgrade from Spring REST Docs 1.0 to 1.1.
