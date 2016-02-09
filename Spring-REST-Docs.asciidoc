@@ -1,0 +1,1 @@
+Document RESTful services by combining hand-written documentation with auto-generated snippets produced with Spring MVC Test or REST Assured
