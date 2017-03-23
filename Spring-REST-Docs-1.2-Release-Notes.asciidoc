@@ -1,0 +1,73 @@
+== New and noteworthy
+
+=== Convention-based snippet output directory
+
+REST Docs will now http://docs.spring.io/spring-restdocs/docs/1.2.x-SNAPSHOT/reference/html5/#getting-started-documentation-snippets-setup-junit[automatically configure the snippet output directory] based on the build system that you're using:
+
+|====
+| Build system | Output directory
+
+| Maven
+| `target/generated-snippets`
+
+| Gradle
+| `build/generated-snippets`
+|====
+
+This allows the configuration of the output directory to be removed from the configuration of `JUnitRestDocumentation`.
+
+=== Improved Asciidoctor integration
+
+A new module, `spring-restdocs-asciidoctor` has been introduced. It provides some Asciidoctor extensions that make REST Docs and Asciidoctor easier to use together.
+
+==== Importing multiple snippets
+
+A new block macro named `operation` has been introduced. It can be used to http://docs.spring.io/spring-restdocs/docs/1.2.x-SNAPSHOT/reference/html5/#working-with-asciidoctor-including-snippets-operation[include multiple snippets for the same operation in a single line]. Please see https://github.com/spring-projects/spring-restdocs/commit/58bf231c8a422ece52dc6a9af007c543b009e522[this commit] that updated the samples to use the macro for an example of its adoption.
+
+==== Referring to the output directory
+
+A `{snippets}` document attribute is automatically configured with the value of the convention-based snippet output directory. It can be used when http://docs.spring.io/spring-restdocs/docs/1.2.0-SNAPSHOT/reference/html5/#working-with-asciidoctor-including-snippets-individual[including individual snippets in your documentation].
+
+=== Documenting the fields in a subsection of a request or response payload
+
+To make it easier to document large or structurally complex payloads, REST Docs now allows you to http://docs.spring.io/spring-restdocs/docs/1.2.x-SNAPSHOT/reference/html5/#documenting-your-api-request-response-payloads-subsections-fields[document the fields in a subsection of the payload].
+
+=== Documenting request and response bodies
+
+Snippets containing the body of the request (`request-body.adoc`) and response (`response-body.adoc`) have been introduced. These snippets are enabled by default and no configuration is required to use them. They can also be used explicitly if you want to produce a snippet that contains a http://docs.spring.io/spring-restdocs/docs/1.2.x-SNAPSHOT/reference/html5/#documenting-your-api-request-response-payloads-subsections-body[subsection of a request or request body].
+
+=== Documenting the fields in a part of a multipart request
+
+A new snippet has been introduced that can be used to http://docs.spring.io/spring-restdocs/docs/1.2.x-SNAPSHOT/reference/html5/#documenting-your-api-request-parts-payloads-fields[document the fields of a request part].
+
+=== Improved cookie support
+
+Cookies will now be included in the curl and HTTPie request snippets and will appear in the `Cookie` and `Set-Cookie` headers of the HTTP request and HTTP response snippets respectively.
+
+=== Wildcards in field paths
+
+A `*` wildcard can now be used in a field path to document a JSON payload where the keys in a map are variable.
+
+=== curl and HTTPie command formatting
+
+The formatting of the curl and HTTPie commands is now configurable. By default it will be split across multiple lines to aid readability.
+
+=== Support for REST Assured 3
+
+Support for REST Assured 3 has been added alongside the existing support for REST Assured 2.
+
+== Upgrading
+
+=== Stricter field documentation
+
+In REST Docs 1.1 and earlier, when a field was documented anything nested beneath that field was also considered to have been documented. This was useful in some cases but also led to some fields being inadvertently left undocumented. REST Docs 1.2 changes this behavior so that documenting a field no longer documents everything nested beneath it.
+
+If you were relying on the old behaviour, you can use http://docs.spring.io/spring-restdocs/docs/1.2.x-SNAPSHOT/reference/html5/#documenting-your-api-request-response-payloads-fields[`subsectionWithPath` to document a whole subsection of a payload].
+
+=== Spring Framework 4.3
+
+Spring REST Docs 1.2 requires Spring Framework 4.3 or later.
+
+=== Deprecation
+
+Support for REST Assured 2 has been deprecated. Upgrading to REST Assured 3 is recommended.
