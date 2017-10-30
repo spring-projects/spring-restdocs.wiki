@@ -1,0 +1,65 @@
+== New and noteworthy
+
+=== Support for Spring WebFlux's `WebTestClient`
+
+Spring WebFlux's `WebTestClient` can now be used to document an API, for example:
+
+[source,java,indent=0]
+----
+@Before
+public void setUp() {
+this.webTestClient = WebTestClient.bindToApplicationContext(context)
+    .configureClient().baseUrl("https://api.example.com")
+    .filter(documentationConfiguration(restDocumentation))
+    .build();
+}
+
+@Test
+public void sample() throws Exception {
+    this.webTestClient.get().uri("/").exchange()
+        .expectStatus().isOk().expectBody()
+        .consumeWith(document("sample"));
+}
+----
+
+Please refer to the https://github.com/spring-projects/spring-restdocs/tree/master/samples/web-test-client[sample] and https://docs.spring.io/spring-restdocs/docs/current-SNAPSHOT/reference/html5/[reference documentation] for more details.
+
+=== Support for JUnit 5
+
+A JUnit 5 extension, `RestDocumentationExtension`, is provided and should be used when documenting an API using Junit 5-based tests. Please refer to the https://github.com/spring-projects/spring-restdocs/tree/master/samples/junit5[sample] and https://docs.spring.io/spring-restdocs/docs/current-SNAPSHOT/reference/html5/#getting-started-documentation-snippets-setup-junit-5[reference documentation] for more details.
+
+=== Default request and response preprocessors
+
+Default request and response preprocessors can now be configured when setting up REST Docs, for example:
+
+[source,java,indent=0]
+----
+this.mockMvc = MockMvcBuilders.webAppContextSetup(this.context)
+    .apply(documentationConfiguration(this.restDocumentation).operationPreprocessors()
+        .withRequestDefaults(removeHeaders("Foo")) // <1>
+        .withResponseDefaults(prettyPrint())) // <2>
+    .build();
+----
+
+Please refer to the https://docs.spring.io/spring-restdocs/docs/current-SNAPSHOT/reference/html5/#customizing-requests-and-responses[reference documentation] for more details.
+
+Thank you to https://github.com/filiphr[Filip Hrisafov] who contributed this feature.
+
+
+== Upgrading
+
+=== Spring Framework 5.0
+
+Spring REST Docs 2.0 requires Spring Framework 5.0 or later.
+
+=== REST Assured 3.0
+
+Spring REST Docs' REST Assured integration now requires REST Assured 3.0 or later.
+
+=== Java 8
+
+Spring REST Docs now requires Java 8 or later.
+
+=== Deprecations from Spring REST Docs 1.2
+
+Classes and methods that were deprecated in Spring REST Docs 1.2 have been removed.
