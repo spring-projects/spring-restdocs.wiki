@@ -22,11 +22,11 @@ public void sample() throws Exception {
 }
 ----
 
-Please refer to the https://github.com/spring-projects/spring-restdocs/tree/master/samples/web-test-client[sample] and https://docs.spring.io/spring-restdocs/docs/current-SNAPSHOT/reference/html5/[reference documentation] for more details.
+Please refer to the https://github.com/spring-projects/spring-restdocs/blob/v2.0.0.RELEASE/samples/web-test-client[sample] and https://docs.spring.io/spring-restdocs/docs/2.0.0.RELEASE/reference/html5/[reference documentation] for more details.
 
 === Support for JUnit 5
 
-A JUnit 5 extension, `RestDocumentationExtension`, is provided and should be used when documenting an API using Junit 5-based tests. Please refer to the https://github.com/spring-projects/spring-restdocs/tree/master/samples/junit5[sample] and https://docs.spring.io/spring-restdocs/docs/current-SNAPSHOT/reference/html5/#getting-started-documentation-snippets-setup-junit-5[reference documentation] for more details.
+A JUnit 5 extension, `RestDocumentationExtension`, is provided and should be used when documenting an API using Junit 5-based tests. Please refer to the https://github.com/spring-projects/spring-restdocs/blob/v2.0.0.RELEASE/samples/junit5[sample] and https://docs.spring.io/spring-restdocs/docs/2.0.0.RELEASE/reference/html5/#getting-started-documentation-snippets-setup-junit-5[reference documentation] for more details.
 
 === Default request and response preprocessors
 
@@ -41,7 +41,7 @@ this.mockMvc = MockMvcBuilders.webAppContextSetup(this.context)
     .build();
 ----
 
-Please refer to the https://docs.spring.io/spring-restdocs/docs/current-SNAPSHOT/reference/html5/#customizing-requests-and-responses[reference documentation] for more details.
+Please refer to the https://docs.spring.io/spring-restdocs/docs/2.0.0.RELEASE/reference/html5/#customizing-requests-and-responses[reference documentation] for more details.
 
 Thank you to https://github.com/filiphr[Filip Hrisafov] who contributed this feature.
 
