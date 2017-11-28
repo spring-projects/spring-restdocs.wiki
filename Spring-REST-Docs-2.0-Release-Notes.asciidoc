@@ -50,7 +50,7 @@ Thank you to https://github.com/filiphr[Filip Hrisafov] who contributed this fea
 
 === Spring Framework 5.0
 
-Spring REST Docs 2.0 requires Spring Framework 5.0 or later.
+Spring REST Docs 2.0 requires Spring Framework 5.0.2 or later.
 
 === REST Assured 3.0
 
