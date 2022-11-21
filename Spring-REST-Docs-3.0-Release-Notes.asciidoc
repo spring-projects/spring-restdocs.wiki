@@ -1,0 +1,71 @@
+:docs: https://docs.spring.io/spring-restdocs/docs/3.0.0-SNAPSHOT/reference/htmlsingle/
+
+== New and noteworthy
+
+
+
+=== Documenting Form Parameters
+Support for documenting form parameters has been added. Please refer to the {docs}#documenting-your-api-form-parameters[reference documentation] for further details.
+This new support partially replaces the support for documenting request parameters which mixed query and form parameters together.
+
+
+
+=== Documenting Query Parameters
+Support for documenting query parameters has been added. Please refer to the {docs}#documenting-your-api-query-parameters[reference documentation] for further details.
+This new support partially replaces the support for documenting request parameters which mixed query and form parameters together.
+
+
+
+=== Documenting Request and Response Cookies
+Support for documenting request and response cookies has been added.
+Please refer to the {docs}#documenting-your-api-http-cookies[reference documentation] for further details.
+
+
+
+=== Body Snippets' Language
+The language is now specified automatically in request and response body snippets.
+It is determined using the `Content-Type` of the request or response.
+For example,
+a response whose `Content-Type` is `application/json` will have the language of its body snippet set to `json`.
+
+
+
+=== `spring-restdocs-bom`
+Spring REST Docs now publishes a bill-of-materials (bom). The bom's coordinates are `org.springframework.restdocs:spring-restdocs-bom`.
+
+
+
+== Upgrading
+
+
+
+=== Request Parameters Support Removed
+Support for documenting request parameters has been removed.
+Request parameters are a server-side construct of the Servlet API that mix form and query parameters together.
+To provide accurate, client-focussed documentation, form and query parameters should be documented separately.
+
+
+
+=== Pre-processing Support to Modify Parameters Removed
+Support for pre-processing a request to modify its parameters has been removed.
+Where parameter modification is required, the request's URI {docs}#customizing-requests-and-responses-preprocessors-modify-uris[should be updated] to modify its query parameters or its form URL encoded body {docs}#customizing-requests-and-responses-preprocessors-writing-your-own[should be updated] to modify its form parameters.
+
+
+
+=== Spring Framework 6.0
+Spring REST Docs 3.0 requires Spring Framework 6.0.
+
+
+
+=== REST Assured 5.2
+Spring REST Docs' REST Assured integration now requires REST Assured 5.2.
+
+
+
+=== Java 17
+Spring REST Docs now requires Java 17 or later.
+
+
+
+=== Deprecations from Spring REST Docs 2.0
+Classes and methods that were deprecated in Spring REST Docs 2.0 have been removed.
