@@ -44,6 +44,9 @@ Support for documenting request parameters has been removed.
 Request parameters are a server-side construct of the Servlet API that mix form and query parameters together.
 To provide accurate, client-focussed documentation, form and query parameters should be documented separately.
 
+As a result of this change, when using Spring Framework's `MockMvc`, you may have to update how your tests send parameters to your API.
+Instead of using `param` to populate the server-side map of request parameters, `queryParam` (for query parameters) or `application/x-www-form-urlencoded` body content (for form parameters) should be used instead.
+
 
 
 === Pre-processing Support to Modify Parameters Removed
