@@ -61,7 +61,7 @@ Spring REST Docs 3.0 requires Spring Framework 6.0.
 
 
 === REST Assured 5.2
-Spring REST Docs' REST Assured integration now requires REST Assured 5.2.
+Spring REST Docs' REST Assured integration now requires REST Assured 5.2 and now resides in the `org.springframework.restdocs.restassured` package.
 
 
 
