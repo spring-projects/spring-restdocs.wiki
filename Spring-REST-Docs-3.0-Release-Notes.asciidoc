@@ -51,7 +51,7 @@ Instead of using `param` to populate the server-side map of request parameters, 
 
 === Pre-processing Support to Modify Parameters Removed
 Support for pre-processing a request to modify its parameters has been removed.
-Where parameter modification is required, the request's URI {docs}#customizing-requests-and-responses-preprocessors-modify-uris[should be updated] to modify its query parameters or its form URL encoded body {docs}#customizing-requests-and-responses-preprocessors-writing-your-own[should be updated] to modify its form parameters.
+Where possible, the request should be made with the required parameters from the outset, either in its query string or in its form URL encoding body. Where this is not possible, its form URL encoded body {docs}#customizing-requests-and-responses-preprocessors-writing-your-own[can be modified prior to it being documented] to change the parameters that it contains.
 
 
 
