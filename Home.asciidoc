@@ -4,6 +4,7 @@ Document RESTful services by combining hand-written documentation with auto-gene
 
 See the following release notes for upgrade instructions and new and noteworthy features:
 
+- link:Spring-REST-Docs-4.0-Release-Notes[v4.0 (preview)]
 - link:Spring-REST-Docs-3.0-Release-Notes[v3.0]
 - link:Spring-REST-Docs-2.0-Release-Notes[v2.0]
 - link:Spring-REST-Docs-1.2-Release-Notes[v1.2]
